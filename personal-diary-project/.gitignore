@@ -1,0 +1,14 @@
+# Private settings. Never upload these.
+.env
+.env.*
+!.env.example
+
+# Things that can always be installed or built again
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+
+# Diary backups are not encrypted, so keep them off GitHub
+my-diary-*.json

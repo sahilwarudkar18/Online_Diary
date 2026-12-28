@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personal diary</title>
+<meta name="description" content="A personal diary for daily tasks, courses, skills and goals. Entries stay on your own device.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b01f20">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:'Kalam';font-weight:400;font-display:swap;src:url(fonts/kalam-devanagari-400.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Kalam';font-weight:400;font-display:swap;src:url(fonts/kalam-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Kalam';font-weight:700;font-display:swap;src:url(fonts/kalam-devanagari-700.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Kalam';font-weight:700;font-display:swap;src:url(fonts/kalam-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Mukta';font-weight:400;font-display:swap;src:url(fonts/mukta-devanagari-400.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Mukta';font-weight:400;font-display:swap;src:url(fonts/mukta-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Mukta';font-weight:600;font-display:swap;src:url(fonts/mukta-devanagari-600.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Mukta';font-weight:600;font-display:swap;src:url(fonts/mukta-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Rozha One';font-weight:400;font-display:swap;src:url(fonts/rozha-one-devanagari-400.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Rozha One';font-weight:400;font-display:swap;src:url(fonts/rozha-one-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
+/* A bahi-khata: red cloth, white running stitch, blue ink on ruled paper, mustard desk. Row height is 40px everywhere so writing sits on the lines. */
+:root{color-scheme:light dark;--desk:light-dark(#e3a92c,#2c1e0d);--deskink:light-dark(#2a1604,#f6dfb2);--red:light-dark(#b01f20,#851a1b);--redd:light-dark(#8a1516,#5f1112);--paper:light-dark(#fff,#1d212b);--ink:light-dark(#1b379b,#bccdff);--soft:light-dark(#565c74,#a0a8bd);--rule:light-dark(#c3d8ec,#303b4e);--margin:light-dark(#e8797c,#8c3a41);--mark:light-dark(#c0241f,#ff8d86);--hand:Kalam,'Segoe Print',cursive;--ui:Mukta,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background:var(--desk);color:var(--deskink);font:16px/1.5 var(--ui);overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;border-radius:0;margin:0;padding:0}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+main{max-width:1180px;margin:auto;padding:16px 16px 32px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<main>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;min-height:48px;margin-bottom:10px}
+.bar button{min-height:44px;min-width:44px;padding:0 12px;font-weight:600;border-radius:6px}
+.bar button:hover{background:light-dark(#0000001a,#ffffff1a)}
+.bar input{min-height:44px;font-weight:600;padding:0 6px;border-radius:6px;width:150px}
+.bar .gap{flex:1}
+.tabs{display:flex;gap:4px;padding:0 18px;position:relative}
+.tabs button{flex:0 1 130px;min-height:44px;padding:0 6px;border-radius:8px 8px 0 0;font-weight:600;color:#fff;background:var(--redd)}
+.tabs button[aria-current=true]{background:var(--paper);color:var(--ink)}
+.closed .bar>*,.closed .tabs{visibility:hidden}
+</style>
+<div id="app" class="closed">
+<div class="bar">
+ <button id="prev" aria-label="Previous day">‹ Prev</button>
+ <input id="date" type="date" aria-label="Go to date">
+ <button id="next" aria-label="Next day">Next ›</button>
+ <button id="today">Today</button>
+ <span class="gap"></span>
+ <button id="find">Search</button>
+ <button id="shut">Close diary</button>
+</div>
+<nav class="tabs" id="tabs" aria-label="Sections"><button data-v="day">Daily</button><button data-v="course">Courses</button><button data-v="skill">Skills</button><button data-v="goal">Goals</button></nav>
+
+<style>
+.book{position:relative;padding:10px;perspective:2400px;transition:transform .8s}
+.board{position:absolute;inset:0;background:var(--red);border-radius:8px;box-shadow:0 14px 0 -4px light-dark(#a8761055,#00000066);transition:left .8s}
+.spread{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:max(520px,calc(100vh - 190px))}
+.page{background:var(--paper);color:var(--ink);padding:20px 0 40px;position:relative;display:flex;flex-direction:column}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:54px;border-left:1px solid var(--margin);border-right:1px solid var(--margin);width:4px}
+.left{border-radius:4px 0 0 4px;background-image:linear-gradient(to left,light-dark(#00000024,#00000070),transparent 34px)}
+.right{border-radius:0 4px 4px 0;background-image:linear-gradient(to right,light-dark(#00000024,#00000070),transparent 34px)}
+.page h2{font:400 34px/40px 'Rozha One',Georgia,serif;margin:0 0 0 72px}
+.page h3{font:700 20px/40px var(--hand);margin:0 0 0 72px}
+.sub{margin:0 0 0 72px;line-height:40px;font-size:15px;color:var(--soft)}
+.ruled{flex:1;padding-right:16px;background:repeating-linear-gradient(transparent 0 39px,var(--rule) 39px 40px)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 16px 0 66px;height:80px}
+.week button{font-size:14px;line-height:20px;color:var(--soft);padding:6px 0;height:68px;border-radius:6px}
+.week b{display:block;font:700 20px/26px var(--hand);color:var(--ink)}
+.week i{display:block;height:4px;width:60%;margin:2px auto;background:var(--rule)}.week i::before{content:"";display:block;height:100%;width:var(--p);background:var(--mark)}
+.week i.none{visibility:hidden}
+.week [aria-current=true]{background:light-dark(#fde7a8,#4a3a14)}
+.row{display:grid;grid-template-columns:54px minmax(0,1fr) auto 40px;align-items:start}
+.row>textarea,.add input{font:400 20px/40px var(--hand);margin-left:18px;resize:none;overflow:hidden;height:40px;display:block;width:calc(100% - 18px)}
+.row>textarea{field-sizing:content}
+textarea:focus,.add input:focus{outline:0;background:light-dark(#fde7a855,#4a3a1477)}
+.tick{height:40px;display:grid;place-items:center}
+.tick svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.tick .t{stroke:var(--mark);stroke-width:3.4;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .3s}
+.s2 .tick .t{stroke-dashoffset:0}.tick .h{opacity:0;stroke:var(--mark);stroke-width:3}.s1 .tick .h{opacity:1}
+.s2>textarea{color:var(--soft);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--mark)}
+.st,.del,.mini{font-size:14px;color:var(--soft);min-height:40px;padding:0 8px}
+.s1 .st{color:var(--mark);font-weight:600}.st:hover,.del:hover{color:var(--mark)}
+.del{font-size:20px;line-height:40px}
+.meta{grid-column:2/-1;margin-left:18px;min-height:40px;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;font-size:15px;line-height:40px;color:var(--soft)}
+.meta input{height:36px;color:var(--ink);font-size:16px;border-bottom:1px dashed var(--soft)}
+.meta input[type=number]{width:52px;text-align:center}
+.meta .pm{width:40px;height:40px;font:700 24px/40px var(--hand);color:var(--ink)}
+.prog{flex:1 1 70px;height:8px;background:var(--rule);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.lv{display:flex}.lv button{width:32px;height:40px;display:grid;place-items:center}
+.lv button::before{content:"";width:18px;height:18px;border:2px solid var(--ink);border-radius:50%}.lv .on::before{background:var(--ink)}
+.add{display:grid;grid-template-columns:54px minmax(0,1fr) auto;height:40px}
+.add::before{content:"+";font:700 26px/40px var(--hand);text-align:center;color:var(--mark)}
+.add button{padding:0 12px;font-weight:600;color:var(--mark)}
+::placeholder{color:var(--soft);opacity:1}
+.carry{display:block;margin:0 0 0 66px;padding:0 6px;height:40px;font-weight:600;color:var(--mark);text-decoration:underline;text-underline-offset:4px;text-align:left}
+.note{display:block;width:100%;flex:1;min-height:320px;padding:0 16px 0 72px;font:400 20px/40px var(--hand);resize:none;background:repeating-linear-gradient(transparent 0 39px,var(--rule) 39px 40px) local}
+.pick{display:block;margin-left:66px;width:calc(100% - 66px);min-height:40px;padding:0 6px;font:400 19px/40px var(--hand);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick span{font:600 14px var(--ui);color:var(--mark)}
+.empty{margin:0 0 0 72px;font:400 20px/40px var(--hand);color:var(--soft)}
+.cover{position:absolute;z-index:9;inset:0 0 0 50%;transform-origin:left;background:var(--red);border-radius:4px 10px 10px 4px;color:#fff;transition:transform .9s cubic-bezier(.5,.1,.3,1),visibility 0s .5s;transform:rotateY(-105deg);visibility:hidden;width:50%;cursor:pointer;overflow:hidden;text-align:center;box-shadow:inset 22px 0 0 var(--redd)}
+.closed .cover{transform:none;visibility:visible;transition:transform .9s cubic-bezier(.5,.1,.3,1)}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.plate{position:absolute;left:18%;right:12%;top:24%;background:#fff;color:#1b379b;padding:22px 12px;display:block;border-radius:3px;box-shadow:0 0 0 5px #b01f20,0 0 0 7px #fff}
+.plate strong{display:block;font:400 clamp(32px,5vw,50px)/1.1 'Rozha One',Georgia,serif}
+.plate em{display:block;font:400 24px/40px var(--hand)}
+.open{position:absolute;left:18%;right:12%;bottom:14%;min-height:52px;display:grid;place-items:center;background:#ffce4f;color:#3a1005;font-weight:600;font-size:18px;border-radius:4px}
+.closed .book{transform:translateX(-25%)}.closed .board{left:50%}.closed .left{opacity:0}.closed .page>*{visibility:hidden}
+.leaf,.still{position:absolute;top:0;bottom:0;width:50%;z-index:5;pointer-events:none}
+.leaf{transform-style:preserve-3d;z-index:6}
+.leaf .page,.still .page{position:absolute;inset:0;overflow:hidden}.leaf .page{backface-visibility:hidden;-webkit-backface-visibility:hidden}.leaf .back{transform:rotateY(180deg)}
+.foot{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;margin:20px 4px 0;font-size:15px}.foot{align-items:center}.foot p{margin:0}.fb{display:flex;flex-wrap:wrap;gap:8px}.fb button{min-height:44px;padding:0 14px;font-weight:600;border:2px solid currentColor;border-radius:6px}
+.warn{background:var(--paper);color:var(--mark);padding:10px 14px;margin:0 0 10px;font-weight:600;border-radius:4px}
+@media(max-width:759px){
+main{padding:8px 10px 24px}.bar{gap:0;margin-bottom:4px}.bar button{padding:0 8px}.bar input{width:138px}.tabs{padding:0 8px}
+.book{padding:7px}.spread{display:flex;flex-direction:column}.right{flex:1}.ruled{padding-right:6px}.st{padding:0 4px}.prog{flex:1 0 100%;margin:16px 0}.closed .bar,.closed .tabs{display:none}.left{border-radius:4px 4px 0 0;background-image:none;padding-bottom:20px}.right{border-radius:0 0 4px 4px;background-image:none}
+.page::before{left:44px}.row{grid-template-columns:44px minmax(0,1fr) auto 34px}.add{grid-template-columns:44px minmax(0,1fr) auto}
+.page h2,.page h3,.sub,.empty{margin-left:60px}.page h2{font-size:28px}.week,.carry{margin-left:52px}.pick{margin-left:54px;width:calc(100% - 54px)}.note{padding-left:60px}
+.row>textarea,.add input,.meta{margin-left:14px}.row>textarea,.add input{width:calc(100% - 14px)}
+.closed .book{transform:none}.closed .board{left:0}.cover{inset:0;width:100%}.closed .spread{height:calc(100vh - 110px);min-height:480px;overflow:hidden}
+.leaf,.still{width:100%}}
+</style>
+<p class="warn" id="warn" role="status" hidden></p>
+<div class="book" id="book">
+ <div class="board"></div>
+ <div class="spread" id="spread">
+  <section class="page left" id="L">
+   <div data-in="day">
+    <h2 id="dname"></h2><p class="sub" id="dsub"></p>
+    <div class="week" id="week"></div>
+   </div>
+   <div data-in="list"><h2 id="lname"></h2><p class="sub" id="lsub"></p></div>
+   <div class="ruled">
+    <button class="carry" id="carry" hidden></button>
+    <div id="rows"></div>
+    <form class="add" id="add"><input id="new" autocomplete="off" maxlength="400" aria-label="Write a new line"><button>Add</button></form>
+   </div>
+  </section>
+  <section class="page right" id="R">
+   <div data-in="day" id="learn"><h3>In progress, tap to add here</h3><div class="ruled" id="picks"></div></div>
+   <h3 data-in="day">Notes</h3>
+   <textarea class="note" id="note" data-in="day" aria-label="Notes for this day" placeholder="What did you learn today?"></textarea>
+   <h2 data-in="list">Completed</h2><p class="sub" data-in="list" id="dcount"></p>
+   <div class="ruled" data-in="list"><div id="done"></div><p class="empty" id="dempty"></p></div>
+  </section>
+ </div>
+ <div class="cover" id="cover">
+  <svg aria-hidden="true"><defs><pattern id="st" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M0 28 28 0 56 28 28 56Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="8 5.2" stroke-linecap="round"/><circle cx="28" cy="28" r="2.6" fill="#fff"/></pattern></defs>
+  <rect x="13%" y="5%" width="80%" height="90%" fill="url(#st)" opacity=".62"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="13 9"><rect x="10%" y="3%" width="86%" height="94%" rx="6"/><rect x="13%" y="5%" width="80%" height="90%" rx="3"/></g></svg>
+  <span class="plate"><strong>Sahil</strong><em>My personal diary</em><em id="cyear"></em></span>
+  <button class="open" id="open">Open diary</button>
+ </div>
+</div>
+<div class="foot"><p id="state" role="status">Opening your pages…</p><p id="bk"></p><p class="fb"><button id="sync" hidden>Turn on sync</button><button id="save">Save backup</button><button id="load">Restore backup</button><input id="file" type="file" accept=".json,application/json" hidden></p></div>
+</div>
+</main>
+
+<style>
+dialog{width:min(560px,calc(100vw - 32px));max-height:80vh;border:0;border-top:10px solid var(--red);border-radius:6px;background:var(--paper);color:var(--ink);padding:16px 20px}
+dialog::backdrop{background:#0009}
+.sh{display:flex;justify-content:space-between;align-items:center}.sh h2{font:400 26px/1.2 'Rozha One',Georgia,serif;margin:0}#sdlg button{min-height:44px;padding:0 14px;font-weight:600}#sdlg label{display:block;margin:12px 0;font-weight:600}#sdlg input{display:block;width:100%;height:46px;border:2px solid var(--rule);border-radius:4px;padding:0 10px;font-weight:400}.serr{color:var(--mark);font-weight:600}.pri{background:var(--red);color:#fff;border-radius:6px}
+.sf{display:flex;gap:8px}.sf input{flex:1;height:48px;font:400 20px var(--hand);border-bottom:2px solid var(--ink)}.sf button{padding:0 12px;min-height:44px;font-weight:600}
+#hits button{display:block;width:100%;text-align:left;padding:8px 0;border-bottom:1px solid var(--rule);font:400 19px/1.4 var(--hand);overflow-wrap:anywhere}
+#hits span{display:block;font:14px var(--ui);color:var(--soft)}
+.toast{position:fixed;z-index:20;left:50%;bottom:20px;transform:translateX(-50%);background:#22140a;color:#fff;border-radius:6px;padding:4px 8px 4px 16px;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px)}
+.toast button{min-height:44px;padding:0 12px;font-weight:600;color:#ffce4f}
+</style>
+<dialog id="dlg" aria-label="Search the diary"><form class="sf" id="sf"><input id="q" type="search" placeholder="Search every page" aria-label="Search every page" autocomplete="off"><button type="button" id="sx">Close</button></form><div id="hits"></div></dialog>
+<dialog id="sdlg" aria-label="Sync"><div class="sh"><h2>Sync between devices</h2><button id="sclose" type="button">Close</button></div>
+<p class="serr" id="sbad"></p>
+<form id="sin" novalidate><p>Your entries are locked with the passphrase before they leave this device.</p>
+<label>Email <input id="semail" type="email" autocomplete="username"></label><label>Password <input id="spass" type="password" autocomplete="current-password"></label>
+<label>Diary passphrase <input id="sphrase" type="password" autocomplete="off"></label><label id="sagain" hidden>Passphrase again <input id="sphrase2" type="password" autocomplete="off"></label>
+<p class="serr" id="serr" role="status"></p><button id="sgo" class="pri">Sign in and sync</button></form>
+<div id="son"><p id="swho"></p><div class="fb"><button id="snow">Sync now</button><button id="soff">Turn off on this device</button></div><p>Turning it off keeps the entries on this device.</p></div></dialog>
+<div class="toast" id="toast" role="status" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),app=$('app'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const at=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},plus=(s,n)=>{const d=at(s);d.setDate(d.getDate()+n);return iso(d)};
+const fmt=(s,o)=>at(s).toLocaleDateString('en-IN',o),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=x=>Math.max(0,Math.min(9999,Math.floor(Number(x)||0)));
+const LV=['Not rated','Beginner','Learning','Comfortable','Strong','Expert'];
+const V={course:['Courses','Write a course name','Courses you finish move to this page.'],skill:['Skills','Write a skill to learn','Skills you tick as learnt move to this page.'],goal:['Goals','Write a goal','Goals you reach move to this page.']};
+const PREVIEW=!!window.DIARY_PREVIEW;
+let now=iso(new Date()),day=now,view='day',open=false,ready=false,memory=false,busy=false;
+
+/* store: server copy plus writes in flight, one write at a time per document */
+const live=v=>v&&!v.x?v:undefined;
+function Store(){
+ const srv=new Map(),q=new Map();let ref=null;
+ const push=async id=>{const e=q.get(id);
+  try{do{e.dirty=false;const v=e.v;if(ref)v?await ref.doc(id).set(v):await ref.doc(id).delete();v?srv.set(id,v):srv.delete(id)}while(e.dirty);q.delete(id);state()}
+  catch(x){q.delete(id);state();toast('That did not save: this browser’s storage is full or blocked.');draw()}};
+ return{srv,q,link:r=>ref=r,get:id=>live(q.has(id)?q.get(id).v:srv.get(id)),
+  raw(){const m=new Map(srv);for(const[k,e]of q)m.set(k,e.v);return m},
+  all(){const m=this.raw();for(const[k,v]of m)if(!live(v))m.delete(k);return m},
+  put(id,v){const m=Math.max(Date.now(),((this.raw().get(id)||{}).m||0)+1);v=v?{...v,m}:{x:1,m};soon();const e=q.get(id);if(e){e.v=v;e.dirty=true}else{q.set(id,{v,dirty:false});push(id)}state();draw()}}}
+const items=Store(),notes=Store();
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const patch=(id,p)=>{const o=items.get(id);if(o)items.put(id,{...o,...p})};
+const list=f=>[...items.all()].map(([id,o])=>({id,...o})).filter(f).sort((a,b)=>(a.at||0)-(b.at||0)||(a.id<b.id?-1:1));
+function state(){$('state').textContent=memory?'Not saving':items.q.size+notes.q.size?'Saving…':PREVIEW?'Preview only, nothing is saved':canSync&&ls.get('session')&&syncMsg?syncMsg:'Saved on this device'}
+
+/* rows: patched in place so a line being written is never disturbed */
+const size=t=>{t.style.height='40px';t.style.height=Math.max(40,Math.round(t.scrollHeight/40)*40)+'px'};
+const setv=(e,v)=>{if(e!==document.activeElement&&e.value!==String(v))e.value=v};
+function make(o){
+ const r=document.createElement('div');r.dataset.id=o.id;
+ r.innerHTML=`<button class="tick"><svg viewBox="0 0 28 28"><path d="M5 5.5 23 4.6 23.6 23 4.4 23.6Z"/><path class="h" d="M9 19 19 9"/><path class="t" d="M7 14 13 20 27 1"/></svg></button><textarea rows="1" maxlength="400" aria-label="Edit line"></textarea><button class="st"></button><button class="del" aria-label="Delete line">×</button>`+
+ (o.k==='course'?`<div class="meta"><button class="pm" data-d="-1" aria-label="One lesson less">−</button><span class="n"></span>of<input class="of" type="number" min="0" max="9999" aria-label="Total lessons">lessons<button class="pm" data-d="1" aria-label="One lesson more">+</button><div class="prog"><i></i></div></div>`:
+ o.k==='skill'?`<div class="meta"><div class="lv">${[1,2,3,4,5].map(n=>`<button data-l="${n}" aria-label="Level ${n}, ${LV[n]}"></button>`).join('')}</div><span class="ln"></span></div>`:
+ o.k==='goal'?`<div class="meta"><label>Target date <input class="due" type="date"></label><span class="left-days"></span></div>`:'');
+ return r}
+function fill(r,o){
+ const s=o.s|0,f=c=>r.querySelector(c);r.className='row s'+s;
+ const t=f('textarea');setv(t,o.t);requestAnimationFrame(()=>size(t));
+ f('.tick').setAttribute('aria-label',(s===2?'Mark not done: ':'Mark done: ')+o.t);f('.tick').setAttribute('aria-pressed',s===2);
+ f('.st').textContent=s===2?'Done':s===1?'In progress':'Start';f('.st').disabled=s===2;
+ if(o.k==='course'){f('.n').textContent=num(o.n);setv(f('.of'),num(o.of)||'');f('.prog i').style.width=(num(o.of)?Math.min(100,100*num(o.n)/num(o.of)):0)+'%'}
+ if(o.k==='skill'){const l=Math.min(5,num(o.lv));r.querySelectorAll('.lv button').forEach((b,i)=>b.classList.toggle('on',i<l));f('.ln').textContent=LV[l]}
+ if(o.k==='goal'){setv(f('.due'),o.due||'');let x='';if(o.due&&s<2){const n=Math.round((at(o.due)-at(now))/864e5);x=n>1?n+' days left':n===1?'1 day left':n===0?'Due today':'Date has passed'}f('.left-days').textContent=x}}
+function sync(box,data){
+ const have=new Map([...box.children].map(e=>[e.dataset.id,e]));
+ data.forEach((o,i)=>{const e=have.get(o.id)||make(o);have.delete(o.id);if(box.children[i]!==e)box.insertBefore(e,box.children[i]||null);fill(e,o)});
+ have.forEach(e=>e.remove())}
+
+let nt=0;
+function draw(){
+ const isDay=view==='day';document.querySelectorAll('#spread [data-in]').forEach(e=>e.hidden=(e.dataset.in==='day')!==isDay);
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view));
+ for(const i of['prev','next','date','today'])$(i).style.visibility=isDay||i==='today'?'':'hidden';
+ $('date').value=day;$('new').disabled=$('add').lastElementChild.disabled=!ready;
+ const old=list(o=>o.k==='task'&&o.day<now&&(o.s|0)<2);
+ $('carry').hidden=!(isDay&&day===now&&old.length);$('carry').textContent=`Bring forward ${old.length} unfinished from earlier days`;
+ if(isDay){
+  const T=list(o=>o.k==='task'&&o.day===day),d=T.filter(o=>o.s===2).length;
+  $('dname').textContent=fmt(day,{weekday:'long'});
+  $('dsub').textContent=fmt(day,{day:'numeric',month:'long',year:'numeric'})+(T.length?`, ${d} of ${T.length} done`:day===now?', a fresh page':'');
+  $('new').placeholder=day===now?'Write today’s task':'Write a task for this day';
+  sync($('rows'),T);$('done').replaceChildren();
+  const mon=plus(day,-((at(day).getDay()+6)%7)),all=list(o=>o.k==='task');
+  $('week').innerHTML=[0,1,2,3,4,5,6].map(i=>{const x=plus(mon,i),a=all.filter(o=>o.day===x),p=a.length?100*a.filter(o=>o.s===2).length/a.length:0;
+   return`<button data-day="${x}" aria-current="${x===day}" aria-label="${fmt(x,{weekday:'long',day:'numeric',month:'long'})}">${fmt(x,{weekday:'short'})}<b>${at(x).getDate()}</b><i class="${a.length?'':'none'}" style="--p:${p}%"></i></button>`}).join('');
+  const P=list(o=>o.k!=='task'&&o.s===1&&!T.some(t=>t.t===o.t)).slice(0,5);$('learn').hidden=!P.length;
+  $('picks').innerHTML=P.map(o=>`<button class="pick" data-id="${esc(o.id)}">${esc(o.t)} <span>${esc(o.k)}</span></button>`).join('');
+  if(!nt){const n=$('note'),v=(notes.get(day)||{}).text||'';if(n.value!==v){const p=n.selectionStart;n.value=v;if(n===document.activeElement)n.setSelectionRange(p,p)}};$('note').readOnly=!ready;
+ }else{
+  const A=list(o=>o.k===view),D=A.filter(o=>o.s===2),N=A.filter(o=>(o.s|0)<2),g=N.filter(o=>o.s===1).length;
+  $('lname').textContent=V[view][0];$('lsub').textContent=N.length?`${g} in progress, ${N.length-g} not started`:'Nothing written yet';
+  $('new').placeholder=V[view][1];sync($('rows'),N);sync($('done'),D);
+  $('dcount').textContent=D.length?`${D.length} finished`:'None yet';$('dempty').textContent=D.length?'':V[view][2]}
+}
+
+/* page turning */
+const copy=e=>{const c=e.cloneNode(true),a=e.querySelectorAll('textarea,input');c.querySelectorAll('textarea,input').forEach((x,i)=>x.value=a[i].value);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.inert=true;return c};
+function turn(dir,change){
+ flush();if(busy)return;
+ const s=$('spread'),wide=innerWidth>759;
+ if(still.matches||!open||!s.animate||!dir){change();draw();return}
+ busy=true;
+ const whole=()=>{const w=document.createElement('div');w.className='page';w.style.cssText='padding:0;display:block';w.append(copy($('L')),copy($('R')));return w};
+ const oL=wide?copy($('L')):whole(),oR=wide&&copy($('R'));
+ change();draw();
+ const leaf=document.createElement('div'),base=document.createElement('div');leaf.className='leaf';base.className='still';leaf.setAttribute('aria-hidden','true');base.setAttribute('aria-hidden','true');
+ const fwd=dir>0;let kf;
+ if(wide){
+  const back=copy(fwd?$('L'):$('R'));back.classList.add('back');
+  leaf.append(fwd?oR:oL,back);base.append(fwd?oL:oR);
+  leaf.style.cssText=fwd?'left:50%;transform-origin:left':'left:0;transform-origin:right';base.style.left=fwd?'0':'50%';
+  kf=[{transform:'rotateY(0)'},{transform:`rotateY(${fwd?-180:180}deg)`}];s.append(base,leaf);
+ }else{
+  leaf.style.transformOrigin='left';
+  if(fwd){leaf.append(oL);kf=[{transform:'rotateY(0)'},{transform:'rotateY(-100deg)'}];s.append(leaf)}
+  else{base.append(oL);leaf.append(whole());kf=[{transform:'rotateY(-100deg)'},{transform:'rotateY(0)'}];s.append(base,leaf)}
+ }
+ const end=()=>{leaf.remove();base.remove();busy=false};
+ leaf.animate(kf,{duration:wide?750:480,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'}).finished.then(end,end)}
+const order=['day','course','skill','goal'];
+const goDay=d=>{if(d&&/^\d{4}-\d\d-\d\d$/.test(d)&&(d!==day||view!=='day'))turn(view!=='day'?-1:d>day?1:-1,()=>{view='day';day=d})};
+const goView=v=>{if(v!==view)turn(order.indexOf(v)-order.indexOf(view),()=>{view=v})};
+function setOpen(o){flush();open=o;app.classList.toggle('closed',!o);$('spread').inert=!o;$('cover').inert=o;if(o)draw()}
+
+/* notes save after a pause */
+function flush(){if(!nt)return;clearTimeout(nt);nt=0;const v=$('note').value;if(v!==((notes.get(day)||{}).text||''))notes.put(day,{text:v})}
+$('note').addEventListener('input',()=>{clearTimeout(nt);nt=setTimeout(flush,800);$('state').textContent=memory?'Not saving':'Saving…'});
+$('note').addEventListener('blur',flush);addEventListener('pagehide',flush);
+
+let ut=0,undo=null;
+function toast(m,u){$('tmsg').textContent=m;undo=u||null;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(ut);ut=setTimeout(()=>$('toast').hidden=true,7000)}
+$('undo').onclick=()=>{undo&&undo();$('toast').hidden=true};
+
+$('add').onsubmit=e=>{e.preventDefault();const t=$('new').value.trim();if(!t||!ready)return;$('new').value='';
+ items.put(newId(),view==='day'?{k:'task',t,s:0,day,at:Date.now()}:{k:view,t,s:0,at:Date.now()})};
+$('spread').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const r=b.closest('.row'),id=r&&r.dataset.id,o=id&&items.get(id);
+ if(b.dataset.day)return goDay(b.dataset.day);
+ if(b.id==='carry'){list(o=>o.k==='task'&&o.day<now&&(o.s|0)<2).forEach(o=>patch(o.id,{day:now}));return}
+ if(b.classList.contains('pick')){const p=items.get(b.dataset.id);if(p)items.put(newId(),{k:'task',t:p.t,s:0,day,at:Date.now()});return}
+ if(!o)return;
+ if(b.classList.contains('tick'))patch(id,o.s===2?{s:0}:{s:2,...(o.k==='course'&&num(o.of)?{n:num(o.of)}:{})});
+ else if(b.classList.contains('st'))patch(id,{s:o.s===1?0:1});
+ else if(b.classList.contains('del')){items.put(id,null);toast('Line deleted',()=>items.put(id,o))}
+ else if(b.dataset.d){const of=num(o.of),n=Math.min(of||9999,num(num(o.n)+Number(b.dataset.d)));patch(id,{n,s:of&&n>=of?2:n?1:0})}
+ else if(b.dataset.l){const l=Number(b.dataset.l);patch(id,{lv:num(o.lv)===l?l-1:l,s:o.s===2?2:1})}
+});
+$('spread').addEventListener('input',e=>{if(e.target.matches('.row>textarea'))size(e.target)});
+$('spread').addEventListener('change',e=>{const r=e.target.closest('.row');if(!r)return;const id=r.dataset.id,o=items.get(id);if(!o)return;
+ if(e.target.matches('textarea')){const t=e.target.value.replace(/\s+/g,' ').trim();if(!t)e.target.value=o.t;else if(t!==o.t)patch(id,{t})}
+ else if(e.target.matches('.of'))patch(id,{of:num(e.target.value)});else if(e.target.matches('.due'))patch(id,{due:e.target.value})});
+$('spread').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.row>textarea')&&!e.isComposing){e.preventDefault();$('new').focus()}});
+
+$('open').onclick=e=>{e.stopPropagation();setOpen(true)};$('cover').onclick=()=>setOpen(true);$('shut').onclick=()=>setOpen(false);
+$('prev').onclick=()=>goDay(plus(day,-1));$('next').onclick=()=>goDay(plus(day,1));$('today').onclick=()=>goDay(now);
+$('date').onchange=e=>goDay(e.target.value);$('tabs').onclick=e=>{const b=e.target.closest('button');b&&goView(b.dataset.v)};
+addEventListener('keydown',e=>{if(!open||$('dlg').open||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA/.test(e.target.tagName)||view!=='day')return;if(e.key==='ArrowRight')goDay(plus(day,1));if(e.key==='ArrowLeft')goDay(plus(day,-1))});
+let sx=0,sy=0;$('spread').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('spread').addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(view==='day'&&Math.abs(x)>80&&Math.abs(y)<45&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))goDay(plus(day,x<0?1:-1))},{passive:true});
+
+/* search */
+function hits(){const q=$('q').value.trim().toLowerCase(),a=[];
+ if(q){for(const o of list(()=>true).reverse())if(String(o.t).toLowerCase().includes(q))a.push([o.t,o.k==='task'?fmt(o.day,{day:'numeric',month:'long',year:'numeric'}):V[o.k]?.[0]||'',o.k==='task'?o.day:'',o.k]);
+  for(const[d,n]of notes.all()){const i=String(n.text||'').toLowerCase().indexOf(q);if(i>=0)a.push([n.text.slice(Math.max(0,i-40),i+90),'Notes, '+fmt(d,{day:'numeric',month:'long',year:'numeric'}),d,'task'])}}
+ $('hits').innerHTML=a.slice(0,60).map(h=>`<button data-day="${esc(h[2])}" data-v="${esc(h[3])}">${esc(h[0])}<span>${esc(h[1])}</span></button>`).join('')||(q?'<p>Nothing in the diary matches that.</p>':'')}
+$('find').onclick=()=>{flush();$('dlg').showModal();hits();$('q').focus()};$('q').oninput=hits;$('sx').onclick=()=>$('dlg').close();$('sf').onsubmit=e=>e.preventDefault();
+$('hits').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('dlg').close();b.dataset.day?goDay(b.dataset.day):goView(b.dataset.v)};
+
+function midnight(){const n=iso(new Date());if(n!==now){const was=now;now=n;if(day===was&&!nt&&!$('new').value)day=n;draw()}$('cyear').textContent=now.slice(0,4)}
+setInterval(midnight,30000);document.addEventListener('visibilitychange',()=>document.hidden?flush():midnight());
+addEventListener('resize',()=>document.querySelectorAll('.row>textarea').forEach(size));document.fonts?.ready.then(()=>document.querySelectorAll('.row>textarea').forEach(size));
+
+function warn(m){$('warn').textContent=m;$('warn').hidden=!m}
+/* every entry is saved in this browser's localStorage first, one key per entry; sync below is optional */
+const PRE='diary:',KIND={i:items,n:notes};
+const shelf=k=>({doc:id=>({set:async v=>localStorage.setItem(PRE+k+':'+id,JSON.stringify(v)),delete:async()=>localStorage.removeItem(PRE+k+':'+id)})});
+function read(){for(const k in KIND)KIND[k].srv.clear();
+ for(let j=0;j<localStorage.length;j++){const m=/^diary:([in]):(.+)$/.exec(localStorage.key(j));if(m)try{const v=JSON.parse(localStorage.getItem(m[0]));if(v&&typeof v==='object')KIND[m[1]].srv.set(m[2],v)}catch{}}}
+function connect(){
+ ready=true;if(PREVIEW)return sample();
+ try{localStorage.setItem(PRE+'test','1');localStorage.removeItem(PRE+'test');for(const k in KIND)KIND[k].link(shelf(k));read()}
+ catch{memory=true;warn('This browser is blocking storage, so what you write here will be lost. Leave private mode or allow site data.')}
+ navigator.storage?.persist?.().catch(()=>{});
+ addEventListener('storage',e=>{if(!e.key||/^diary:[in]:/.test(e.key)){read();draw()}})}
+
+/* backup file: also the way to carry the diary to another device. On restore the newer copy of each entry wins. */
+const okDay=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x);
+function backed(){let t='';try{t=localStorage.getItem(PRE+'backup')||''}catch{}$('bk').textContent=t?'Last backup '+fmt(t,{day:'numeric',month:'short',year:'numeric'}):'No backup yet'}
+$('save').onclick=()=>{flush();const f=new Blob([JSON.stringify({app:'my-diary',version:1,items:Object.fromEntries(items.raw()),notes:Object.fromEntries(notes.raw())})],{type:'application/json'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(f);a.download='my-diary-'+iso(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);try{localStorage.setItem(PRE+'backup',iso(new Date()))}catch{}backed()};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;flush();
+ try{const d=JSON.parse(await f.text());if(d.app!=='my-diary')throw 0;let n=0;
+  for(const[k,src]of[['i',d.items],['n',d.notes]])for(const[id,v]of Object.entries(src||{})){
+   if(!v||typeof v!=='object'||!/^[\w-]{1,40}$/.test(id)||!Number.isFinite(v.m))continue;
+   if(!v.x&&(k==='n'?!okDay(id)||typeof v.text!=='string':typeof v.t!=='string'||!(v.k==='task'?okDay(v.day):Object.hasOwn(V,v.k))))continue;
+   const st=KIND[k],old=st.srv.get(id);if(old&&old.m>=v.m)continue;
+   if(!memory)localStorage.setItem(PRE+k+':'+id,JSON.stringify(v));st.srv.set(id,v);n++}
+  if(n)soon();
+  toast(n?n+(n===1?' entry':' entries')+' brought in from the backup':'This diary already has everything in that backup')}
+ catch(x){toast(x&&x.name==='QuotaExceededError'?'This browser’s storage is full, so only part of the backup came in.':'That file is not a diary backup.')}
+ draw()};
+/* ---- optional sync with your own Supabase project (config.js) ----
+   Entries are encrypted here with a key made from the passphrase; the server sees only scrambled text and change times. */
+const CFG=window.DIARY_SYNC||{},cfgUrl=String(CFG.url||'').trim().replace(/\/+$/,''),cfgKey=String(CFG.key||'').trim();
+const secretKey=k=>{if(k.startsWith('sb_secret_'))return true;try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='service_role'}catch{return false}};
+const cfgBad=!cfgUrl&&!cfgKey?'':secretKey(cfgKey)?'config.js contains a secret key. Replace it with the publishable key, and delete that secret key in Supabase because it may have been seen.':!/^https:\/\/[a-z0-9-]+\.supabase\.co$|^http:\/\/localhost(:\d+)?$/.test(cfgUrl)||!cfgKey?'config.js needs both the project URL and the publishable key.':'';
+const canSync=!!cfgUrl&&!cfgBad;
+const ls={get(k){try{return JSON.parse(localStorage.getItem(PRE+k))}catch{return null}},set(k,v){localStorage.setItem(PRE+k,JSON.stringify(v))},del(k){localStorage.removeItem(PRE+k)}};
+const idb=(mode,fn)=>new Promise((ok,no)=>{const o=indexedDB.open('diary',1);o.onupgradeneeded=()=>o.result.createObjectStore('keys');o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('keys',mode),r=fn(t.objectStore('keys'));t.oncomplete=()=>{o.result.close();ok(r.result)};t.onerror=()=>{o.result.close();no(t.error)}}});
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let keys=null,syncMsg='',running=false,again=false,syncT=0;
+async function makeKeys(pass,uid){
+ const base=await crypto.subtle.importKey('raw',enc.encode(pass.normalize('NFKC')),'PBKDF2',false,['deriveBits']);
+ const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('my-diary:'+uid),iterations:600000},base,512));
+ return{aes:await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['encrypt','decrypt']),mac:await crypto.subtle.importKey('raw',bits.slice(32),{name:'HMAC',hash:'SHA-256'},false,['sign'])}}
+const rowId=async kid=>b64(new Uint8Array(await crypto.subtle.sign('HMAC',keys.mac,enc.encode(kid)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+async function seal(k,rid,o){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(rid)},k.aes,enc.encode(JSON.stringify(o)))),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);return b64(u)}
+async function unseal(k,rid,s){const u=un64(s);return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12),additionalData:enc.encode(rid)},k.aes,u.subarray(12))))}
+
+async function api(path,o={},token){
+ const r=await fetch(cfgUrl+path,{method:o.method||'GET',cache:'no-store',signal:AbortSignal.timeout(20000),headers:{apikey:cfgKey,...(token?{Authorization:'Bearer '+token}:{}),...(o.body?{'Content-Type':'application/json'}:{}),...o.headers},body:o.body?JSON.stringify(o.body):undefined});
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch{}
+ if(!r.ok){const e=Error((j&&(j.msg||j.message||j.error_description))||'Error '+r.status);e.status=r.status;e.code=j&&(j.error_code||j.code);throw e}return j}
+const keep=j=>{const s={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user.id,email:j.user.email};return s};
+async function token(){let s=ls.get('session');if(!s)throw Object.assign(Error('signed out'),{status:401});
+ if(s.exp-Date.now()<60000){s=keep(await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.rt}}));ls.set('session',s)}return s.at}
+
+function take(k,id,v){ /* one entry from the server; the newer copy wins, but two different notes for one day are joined, not lost */
+ const st=KIND[k],mine=st.raw().get(id),done=ls.get('synced')||{},kid=k+':'+id;
+ if(mine&&mine.m>=v.m&&done[kid]===mine.m)return;
+ if(k==='n'&&mine&&mine.m!==v.m&&done[kid]!==mine.m&&mine.text!==v.text){
+  const a=mine.text||'',b=v.text||'';if(a.includes(b)){if(mine.m>v.m)return;v={text:a,m:v.m+1}}else if(!b.includes(a))v={text:a+'\n\nFrom my other device:\n'+b,m:Math.max(mine.m,v.m)+1};else if(mine.m>v.m)v={text:b,m:mine.m+1}
+  localStorage.setItem(PRE+kid,JSON.stringify(v));st.srv.set(id,v);return}
+ if(mine&&mine.m>v.m)return;
+ if(!mine||mine.m<v.m){localStorage.setItem(PRE+kid,JSON.stringify(v));st.srv.set(id,v)}
+ done[kid]=v.m;ls.set('synced',done)}
+const okRow=(k,id,v)=>v&&typeof v==='object'&&Number.isFinite(v.m)&&/^[\w-]{1,40}$/.test(id)&&(v.x||(k==='n'?okDay(id)&&typeof v.text==='string':k==='i'&&typeof v.t==='string'&&(v.k==='task'?okDay(v.day):Object.hasOwn(V,v.k))));
+
+async function pull(){
+ let cur=ls.get('cursor')||0,from=Math.max(0,cur-50),bad=0;
+ for(;;){const rows=await api(`/rest/v1/diary_entries?select=id,data,m,rev&id=neq.check&rev=gt.${from}&order=rev.asc&limit=500`,{},await token());
+  for(const r of rows){try{const o=await unseal(keys,r.id,r.data),k=o.id[0],id=o.id.slice(2);if(KIND[k]&&okRow(k,id,o.v))take(k,id,o.v);else bad++}catch(x){if(x&&x.name==='QuotaExceededError')throw x;bad++}from=r.rev}
+  if(rows.length){cur=Math.max(cur,from);ls.set('cursor',cur)}
+  if(rows.length<500)return bad}}
+async function send(){
+ const done=ls.get('synced')||{},out=[];
+ for(const k in KIND)for(const[id,v]of KIND[k].raw())if(Number.isFinite(v.m)&&done[k+':'+id]!==v.m)out.push([k+':'+id,v]);
+ for(let i=0;i<out.length;i+=100){const part=out.slice(i,i+100),body=[];
+  for(const[kid,v]of part){const id=await rowId(kid);body.push({id,data:await seal(keys,id,{id:kid,v}),m:v.m})}
+  await api('/rest/v1/diary_entries?on_conflict=user_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body},await token());
+  const d=ls.get('synced')||{};for(const[kid,v]of part)d[kid]=v.m;ls.set('synced',d)}}
+async function syncNow(){
+ if(!canSync||memory||!ls.get('session'))return;if(running){again=true;return}running=true;syncMsg='Syncing…';state();
+ const go=async()=>{read();keys??=await idb('readonly',s=>s.get('k'));if(!keys)throw Object.assign(Error('no key'),{status:401});const bad=await pull();await send();return bad};
+ try{const bad=await(navigator.locks?navigator.locks.request('diary-sync',go):go());syncMsg=bad?'Synced, but '+bad+' could not be read':'Synced'}
+ catch(x){if(x.status===401||x.status===400&&/refresh|token/i.test(x.code+x.message)){ls.del('session');syncMsg='Please sign in to sync again'}
+  else syncMsg=!navigator.onLine||x.name==='TypeError'||x.name==='TimeoutError'?'Saved here, waiting for a connection':x.code==='42P01'||x.code==='PGRST205'?'Run supabase-setup.sql first':'Saved here, sync failed: '+x.message}
+ running=false;state();draw();panel();if(again){again=false;soon()}}
+const soon=()=>{clearTimeout(syncT);syncT=setTimeout(syncNow,1500)};
+
+function panel(){
+ $('sync').hidden=!canSync&&!cfgBad;const s=ls.get('session');$('sin').hidden=!!s||!!cfgBad;$('son').hidden=!s||!!cfgBad;$('sbad').textContent=cfgBad;
+ $('swho').textContent=s?'Signed in as '+s.email+'. '+(syncMsg||''):'';$('sync').textContent=s?'Sync':'Turn on sync'}
+$('sync').onclick=()=>{panel();$('serr').textContent='';$('sdlg').showModal()};$('sclose').onclick=()=>$('sdlg').close();
+$('snow').onclick=()=>{flush();syncNow()};
+$('soff').onclick=async()=>{const s=ls.get('session');flush();for(const k of['session','synced','cursor'])ls.del(k);keys=null;syncMsg='';try{await idb('readwrite',o=>o.delete('k'))}catch{}panel();state();
+ if(s)api('/auth/v1/logout?scope=local',{method:'POST'},s.at).catch(()=>{})};
+$('sin').onsubmit=async e=>{e.preventDefault();const err=m=>$('serr').textContent=m,email=$('semail').value.trim(),pass=$('spass').value,p1=$('sphrase').value,p2=$('sphrase2').value;
+ if(!email||!pass)return err('Enter the email and password you created in Supabase.');if(p1.length<10)return err('Use a passphrase of at least 10 characters.');
+ err('Signing in…');$('sgo').disabled=true;
+ try{const s=keep(await api('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pass}}));
+  const k=await makeKeys(p1,s.uid),chk=await api('/rest/v1/diary_entries?select=data&id=eq.check',{},s.at);
+  if(chk.length){try{await unseal(k,'check',chk[0].data)}catch{err('That passphrase does not match the one your diary was locked with.');return}}
+  else{if($('sagain').hidden){$('sagain').hidden=false;$('sphrase2').focus();err('First time: type the passphrase again. If you forget it, nobody can unlock the online copy.');return}
+   if(p1!==p2)return err('The two passphrases are different.');
+   await api('/rest/v1/diary_entries?on_conflict=user_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:[{id:'check',data:await seal(k,'check',{ok:1}),m:1}]},s.at)}
+  await idb('readwrite',o=>o.put(k,'k'));keys=k;ls.del('synced');ls.del('cursor');ls.set('session',s);$('sin').reset();$('sagain').hidden=true;err('');panel();syncNow()}
+ catch(x){err(x.code==='invalid_credentials'?'Wrong email or password.':x.code==='email_not_confirmed'?'This user is not confirmed yet. Tick auto confirm when you create the user in Supabase.':x.code==='42P01'||x.code==='PGRST205'?'The diary table is missing. Run supabase-setup.sql in Supabase first.':x.name==='TypeError'||x.name==='TimeoutError'?'Could not reach Supabase. Check your internet and the URL in config.js. A paused project must be resumed in Supabase.':x.message)}
+ finally{$('sgo').disabled=false}};
+addEventListener('online',syncNow);document.addEventListener('visibilitychange',()=>document.hidden||syncNow());setInterval(()=>document.hidden||syncNow(),60000);
+/* sample pages for the preview file only */
+function sample(){let a=Date.now()-1e6;const add=o=>items.srv.set('s'+(a++).toString(36),{at:a,m:a,...o});
+ [['Finish AWS lesson 5',2],['Practise Python for 30 minutes',1],['Read one chapter of my security book',0],['मराठी टायपिंगचा सराव',0]].forEach(([t,s])=>add({k:'task',t,s,day:now}));
+ [['Watch AWS lesson 4',2],['Revise IAM notes',2]].forEach(([t,s])=>add({k:'task',t,s,day:plus(now,-1)}));add({k:'task',t:'Start lab exercise',s:0,day:plus(now,-1)});
+ add({k:'course',t:'AWS security course',s:1,n:5,of:20});add({k:'course',t:'Machine learning basics',s:0,n:0,of:12});add({k:'course',t:'Git and GitHub',s:2,n:8,of:8});
+ add({k:'skill',t:'Python',s:1,lv:3});add({k:'skill',t:'Threat modelling',s:1,lv:2});add({k:'skill',t:'Public speaking',s:0});
+ add({k:'goal',t:'Pass the AWS security exam',s:1,due:plus(now,90)});add({k:'goal',t:'Build and host my own diary',s:0,due:plus(now,7)});
+ notes.srv.set(now,{m:a,text:'IAM roles give temporary access, users have permanent keys.\nTomorrow: try it in the lab.'});
+ warn('Preview with sample entries. Try everything, but nothing you write here is saved.');for(const i of['save','load','bk'])$(i).hidden=true}
+if(PREVIEW)$('sync').hidden=true;else panel();
+connect();midnight();setOpen(false);state();draw();if(!PREVIEW){backed();syncNow()}
+if(!PREVIEW&&'serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

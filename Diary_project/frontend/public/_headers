@@ -1,0 +1,6 @@
+# Security rules that Netlify sends with every page.
+# The first line lists the only places this site may load from or talk to.
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co https://*.onrender.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer

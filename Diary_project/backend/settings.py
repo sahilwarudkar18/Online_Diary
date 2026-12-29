@@ -6,7 +6,7 @@ import os
 def read(name: str) -> str:
     value = os.environ.get(name, "").strip()
     if not value:
-        raise SystemExit(f"Setting {name} is missing. Add it to backend/.env")
+        raise SystemExit(f"Setting {name} is missing. Add it to backend/.env, or to Environment on Render.")
     return value
 
 

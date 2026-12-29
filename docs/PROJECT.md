@@ -107,7 +107,7 @@ flowchart TD
 - [x] Phase 2: Database
 - [x] Phase 3: Python API
 - [x] Phase 4: Connect everything
-- [ ] Phase 5: Go live
+- [ ] Phase 5: Go live (in progress)
 - [ ] Phase 6: Finish
 
 ## Phase log

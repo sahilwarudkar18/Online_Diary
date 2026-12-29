@@ -2,6 +2,8 @@
 @import './fonts.css';
 
 :root {
+  color-scheme: light dark;
+
   --desk: #e3a92c;
   --desk-ink: #2a1604;
   --red: #b01f20;
@@ -13,14 +15,44 @@
   --margin: #e8797c;
   --mark: #c0241f;
   --highlight: #fde7a8;
+  --writing: #fde7a855;
+  --hover: #0000001a;
+  --fold: #00000024;
+  --shadow: #a8761055;
 
   --title: 'Rozha One', Georgia, serif;
   --hand: Kalam, 'Segoe Print', cursive;
   --ui: Mukta, system-ui, sans-serif;
 }
 
+/* The same diary by lamplight. Used when the device is set to dark. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --desk: #2c1e0d;
+    --desk-ink: #f6dfb2;
+    --red: #851a1b;
+    --red-dark: #5f1112;
+    --paper: #1d212b;
+    --ink: #bccdff;
+    --soft: #a0a8bd;
+    --rule: #303b4e;
+    --margin: #8c3a41;
+    --mark: #ff8d86;
+    --highlight: #4a3a14;
+    --writing: #4a3a1477;
+    --hover: #ffffff1a;
+    --fold: #00000070;
+    --shadow: #00000066;
+  }
+}
+
 * {
   box-sizing: border-box;
+}
+
+/* Swiping sideways changes the day, so it must not also go back to the previous website. */
+html {
+  overscroll-behavior-x: none;
 }
 
 body {

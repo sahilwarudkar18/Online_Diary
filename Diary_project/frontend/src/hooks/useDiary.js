@@ -39,8 +39,14 @@ export function useDiary() {
     .map(([id, entry]) => ({ id, ...entry }))
     .sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1))
 
+  const notes = Object.entries(saved.n)
+    .filter(([, note]) => note.text)
+    .map(([day, note]) => ({ day, text: note.text }))
+    .sort((a, b) => (a.day < b.day ? -1 : 1))
+
   return {
     items,
+    notes,
     isSaving,
     changeCount,
     reload,

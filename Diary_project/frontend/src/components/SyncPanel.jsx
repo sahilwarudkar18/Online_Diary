@@ -1,20 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import Dialog from './Dialog.jsx'
 
 function SyncPanel({ sync, onClose }) {
-  const dialog = useRef(null)
-
-  useEffect(() => {
-    const element = dialog.current
-    element.showModal()
-    return () => element.close()
-  }, [])
-
   return (
-    <dialog ref={dialog} className="panel" aria-labelledby="sync-title" onCancel={onClose}>
-      <header>
-        <h2 id="sync-title">Sync between devices</h2>
-        <button onClick={onClose}>Close</button>
-      </header>
+    <Dialog title="Sync between devices" onClose={onClose}>
       {sync.account ? (
         <>
           <p>Signed in as {sync.account}</p>
@@ -28,7 +17,7 @@ function SyncPanel({ sync, onClose }) {
       ) : (
         <SignInForm onSignIn={sync.signIn} />
       )}
-    </dialog>
+    </Dialog>
   )
 }
 

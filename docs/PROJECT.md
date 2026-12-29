@@ -103,10 +103,10 @@ flowchart TD
 
 ## Status
 - [x] Phase 0: Setup
-- [ ] Phase 1: React diary (1.1 to 1.5 and backup done, rest of 1.6 still to do before Phase 5)
+- [x] Phase 1: React diary
 - [x] Phase 2: Database
 - [x] Phase 3: Python API
-- [ ] Phase 4: Connect everything (code finished, waiting for the test with the real account)
+- [x] Phase 4: Connect everything
 - [ ] Phase 5: Go live
 - [ ] Phase 6: Finish
 
@@ -118,11 +118,11 @@ A short summary goes here after each phase.
 - **Learned:** a commit is a saved snapshot, `origin` is the GitHub copy, `push` uploads commits, and a merge joins two histories.
 - **Problem solved:** GitHub had a README that the laptop didn't, so the push was rejected. Finishing the merge fixed it.
 
-### Phase 1: React diary, steps 1.1 to 1.5 (29 December 2026)
+### Phase 1: React diary (29 December 2026)
 - **Done:** cover, tabs and ruled pages; daily tasks and notes; courses, skills and goals; everything saved in the browser.
 - **Learned:** components, props, state, lists, forms, effects and custom hooks.
 - **Problem solved:** entries disappeared on refresh because they were only in the page's memory. Now each change is saved in `localStorage`.
-- **Still to do (1.6):** page turning, search, phone layout, dark colours.
+- **Step 1.6, finished after Phase 4:** page turning, search, backup, phone layout, dark colours, arrow keys and swiping.
 
 ### Phase 2: Database (29 December 2026)
 - **Done:** created the Supabase project, the `diary_entries` table with its security rules, and one login.
@@ -133,3 +133,8 @@ A short summary goes here after each phase.
 - **Done:** a FastAPI app that checks the login, checks the data, and reads and saves entries in Supabase. The React app moved to port 5001.
 - **Learned:** virtual environments, tokens, GET and POST, status codes, CORS and automated tests.
 - **Checked:** a real sign-in saved an entry and read it back, and requests without a real login get 401.
+
+### Phase 4: Connect everything (29 December 2026)
+- **Done:** sign-in, encryption with a passphrase, and automatic sync through the Python API.
+- **Learned:** password versus passphrase, offline first, and how two changed copies of one entry are merged.
+- **Checked:** sync works with the real account.

@@ -23,4 +23,4 @@ Diary/
 
 ## Status
 
-The React diary, the database and the Python API each work. Phase 4 connects them. See [the plan](docs/PROJECT.md).
+The diary is finished and syncs between devices on the laptop. Next is Phase 5, putting it online. See [the plan](docs/PROJECT.md).

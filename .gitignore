@@ -5,6 +5,7 @@
 
 # Things that can always be installed or built again
 .venv/
+venv/
 __pycache__/
 .pytest_cache/
 node_modules/
@@ -12,3 +13,6 @@ dist/
 
 # Diary backups are not encrypted, so keep them off GitHub
 my-diary-*.json
+
+# Personal screenshots
+Img/

@@ -1,6 +1,6 @@
 # My Personal Diary: development plan
 
-**Goal:** rebuild the working demo (`diary-app/`) as a React app with a Python API, a real database and free hosting, while you learn how each part works.
+**Goal:** rebuild the working demo (`demo/diary-app/`) as a React app with a Python API, a real database and free hosting, while you learn how each part works.
 
 ## How we work in every phase
 1. **Learn:** Claude explains the idea in simple words: what it is and why we need it.
@@ -9,6 +9,10 @@
 4. **Commit:** Sahil saves the working step in Git.
 5. **Summary:** Claude sums up what was done and learned, and adds it to the phase log below.
 6. **Ask:** Claude asks "Should I go for the next phase?" and waits for a yes.
+
+**Addresses on the laptop:** React app `http://localhost:5001`, Python API `http://localhost:8000`.
+
+**Where we work:** all development happens in `Diary_project/`. `demo/` is only for reference.
 
 ## Tech we use
 - **React + Vite** (JavaScript): the diary you see
@@ -48,7 +52,7 @@ flowchart TD
 - **Done when:** `node -v` works and the first commit is on GitHub
 
 ## Phase 1: React diary, on your laptop only
-- 1.1 Create `frontend/` with Vite, and move over the demo's fonts, icons and colours
+- 1.1 Create `Diary_project/frontend/` with Vite, and move over the demo's fonts, icons and colours
 - 1.2 Cover and open/close, then the two-page layout and tabs
 - 1.3 Daily page: add, tick, in progress, edit, delete with undo, notes, week strip, bring forward
 - 1.4 Save to localStorage in the demo's entry format, so its backup files still work
@@ -59,7 +63,7 @@ flowchart TD
 
 ## Phase 2: Database (Supabase)
 - 2.1 Create the project; create your one user; turn off public sign-ups
-- 2.2 Run `database/supabase-setup.sql`. The demo's docs mention this file, but it is missing, so we write it.
+- 2.2 Run `Diary_project/database/supabase-setup.sql`. The demo's docs mention this file, but it is missing, so we write it.
 - One table, `diary_entries`: `user_id`, `id`, `data` (encrypted text), `m` (time changed), `rev` (save order)
 - **Learn:** tables, primary keys, SQL, triggers, Row Level Security, publishable and secret keys
 - **Done when:** the table exists and a visitor who is not signed in can read nothing
@@ -81,8 +85,8 @@ flowchart TD
 - **Done when:** a task written in one browser appears in another, and Supabase shows only scrambled text
 
 ## Phase 5: Go live
-- 5.1 Render: root folder `backend`, set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `FRONTEND_URL`
-- 5.2 Netlify: base folder `frontend`, build `npm run build`, publish `dist`, set the three `VITE_` settings
+- 5.1 Render: root folder `Diary_project/backend`, set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `FRONTEND_URL`
+- 5.2 Netlify: base folder `Diary_project/frontend`, build `npm run build`, publish `dist`, set the three `VITE_` settings
 - 5.3 Put the real Netlify address in Render's `FRONTEND_URL`, and add security headers and offline support
 - **Learn:** builds, environment variables, automatic deploys, reading deploy logs
 - **Done when:** the link works on your phone and laptop, and opens with no internet
@@ -98,15 +102,34 @@ flowchart TD
 - **Passphrase:** if you forget it, nobody can unlock the online copy. Backup files are not encrypted.
 
 ## Status
-- [ ] Phase 0: Setup
-- [ ] Phase 1: React diary
-- [ ] Phase 2: Database
-- [ ] Phase 3: Python API
+- [x] Phase 0: Setup
+- [ ] Phase 1: React diary (1.1 to 1.5 and backup done, rest of 1.6 still to do before Phase 5)
+- [x] Phase 2: Database
+- [x] Phase 3: Python API
 - [ ] Phase 4: Connect everything
 - [ ] Phase 5: Go live
 - [ ] Phase 6: Finish
 
-The files in `database/` and `backend/` are untested drafts until Phases 2 and 3.
-
 ## Phase log
 A short summary goes here after each phase.
+
+### Phase 0: Setup (29 December 2026)
+- **Done:** installed Node.js, started Git, made the first commit, pushed to GitHub, and organised the folders into `docs/` and `demo/`.
+- **Learned:** a commit is a saved snapshot, `origin` is the GitHub copy, `push` uploads commits, and a merge joins two histories.
+- **Problem solved:** GitHub had a README that the laptop didn't, so the push was rejected. Finishing the merge fixed it.
+
+### Phase 1: React diary, steps 1.1 to 1.5 (29 December 2026)
+- **Done:** cover, tabs and ruled pages; daily tasks and notes; courses, skills and goals; everything saved in the browser.
+- **Learned:** components, props, state, lists, forms, effects and custom hooks.
+- **Problem solved:** entries disappeared on refresh because they were only in the page's memory. Now each change is saved in `localStorage`.
+- **Still to do (1.6):** page turning, search, phone layout, dark colours.
+
+### Phase 2: Database (29 December 2026)
+- **Done:** created the Supabase project, the `diary_entries` table with its security rules, and one login.
+- **Learned:** tables, primary keys, triggers, Row Level Security, and the difference between the publishable and secret keys.
+- **Checked:** security is on with 3 rules, visitors cannot read the table, and a signed-in user can.
+
+### Phase 3: Python API (29 December 2026)
+- **Done:** a FastAPI app that checks the login, checks the data, and reads and saves entries in Supabase. The React app moved to port 5001.
+- **Learned:** virtual environments, tokens, GET and POST, status codes, CORS and automated tests.
+- **Checked:** a real sign-in saved an entry and read it back, and requests without a real login get 401.

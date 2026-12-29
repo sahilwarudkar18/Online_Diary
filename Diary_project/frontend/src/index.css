@@ -1,0 +1,73 @@
+/* Basics for the whole site: fonts, colours, resets. */
+@import './fonts.css';
+
+:root {
+  --desk: #e3a92c;
+  --desk-ink: #2a1604;
+  --red: #b01f20;
+  --red-dark: #8a1516;
+  --paper: #fff;
+  --ink: #1b379b;
+  --soft: #565c74;
+  --rule: #c3d8ec;
+  --margin: #e8797c;
+  --mark: #c0241f;
+  --highlight: #fde7a8;
+
+  --title: 'Rozha One', Georgia, serif;
+  --hand: Kalam, 'Segoe Print', cursive;
+  --ui: Mukta, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--desk-ink);
+  font: 16px/1.5 var(--ui);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+  font-weight: 400;
+}
+
+button,
+input,
+textarea {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+button {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 2px;
+}
+
+/* Some people turn off movement in their device settings. Respect that. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

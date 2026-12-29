@@ -4,7 +4,7 @@ const isDay = (value) => typeof value === 'string' && /^\d{4}-\d\d-\d\d$/.test(v
 const LIST_KINDS = ['course', 'skill', 'goal']
 
 // Is this really a diary entry? Never trust a file blindly.
-function isValid(kind, id, entry) {
+export function isValid(kind, id, entry) {
   if (!entry || typeof entry !== 'object') return false
   if (!/^[\w-]{1,40}$/.test(id) || !Number.isFinite(entry.m)) return false
   if (entry.x) return true // a "deleted" mark

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { makeBackup, readBackup } from '../lib/backup.js'
 import { NOT_STARTED } from '../lib/status.js'
 import { canSave, loadDiary, saveEntry, watchOtherTabs } from '../lib/storage.js'
@@ -19,13 +19,19 @@ export function useDiary() {
   const [saved, setSaved] = useState(loadDiary)
   const [isSaving, setIsSaving] = useState(canSave)
 
+  // Goes up with every change made here, so that sync knows there is something to send.
+  const [changeCount, setChangeCount] = useState(0)
+
+  const reload = useCallback(() => setSaved(loadDiary()), [])
+
   // An effect connects React to something outside it. Here: changes made in another tab.
-  useEffect(() => watchOtherTabs(() => setSaved(loadDiary())), [])
+  useEffect(() => watchOtherTabs(reload), [reload])
 
   function put(kind, id, entry) {
     const stamped = stamp(saved[kind][id], entry)
     setSaved((all) => ({ ...all, [kind]: { ...all[kind], [id]: stamped } }))
     setIsSaving(saveEntry(kind, id, stamped))
+    setChangeCount((count) => count + 1)
   }
 
   const items = Object.entries(saved.i)
@@ -36,6 +42,8 @@ export function useDiary() {
   return {
     items,
     isSaving,
+    changeCount,
+    reload,
 
     addItem(fields) {
       put('i', newId(), { s: NOT_STARTED, at: Date.now(), ...fields })
@@ -72,6 +80,7 @@ export function useDiary() {
       }
       setSaved(next)
       setIsSaving(allSaved)
+      setChangeCount((count) => count + 1)
       return newer.length
     },
   }

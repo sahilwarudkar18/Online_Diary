@@ -53,3 +53,20 @@ export function watchOtherTabs(onChange) {
   window.addEventListener('storage', listener)
   return () => window.removeEventListener('storage', listener)
 }
+
+// Small facts that sync needs to remember, such as who is signed in.
+export function readSetting(name) {
+  try {
+    return JSON.parse(localStorage.getItem(`diary:${name}`))
+  } catch {
+    return null
+  }
+}
+
+export function writeSetting(name, value) {
+  localStorage.setItem(`diary:${name}`, JSON.stringify(value))
+}
+
+export function removeSetting(name) {
+  localStorage.removeItem(`diary:${name}`)
+}

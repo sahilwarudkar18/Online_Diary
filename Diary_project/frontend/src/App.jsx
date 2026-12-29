@@ -4,20 +4,25 @@ import Cover from './components/Cover.jsx'
 import DailyPages from './components/DailyPages.jsx'
 import DayBar from './components/DayBar.jsx'
 import ListPages from './components/ListPages.jsx'
+import SyncPanel from './components/SyncPanel.jsx'
 import Tabs from './components/Tabs.jsx'
 import Toast from './components/Toast.jsx'
 import { useDiary } from './hooks/useDiary.js'
+import { useSync } from './hooks/useSync.js'
 import { useToday } from './hooks/useToday.js'
 import './App.css'
 
 function App() {
   const diary = useDiary()
+  const sync = useSync(diary)
   const today = useToday()
 
   const [isOpen, setIsOpen] = useState(false)
   const [view, setView] = useState('day')
   const [pickedDay, setPickedDay] = useState(null) // null means today
   const [deletedItem, setDeletedItem] = useState(null)
+
+  const [isSyncOpen, setIsSyncOpen] = useState(false)
 
   const closeToast = useCallback(() => setDeletedItem(null), [])
   const day = pickedDay ?? today
@@ -68,9 +73,14 @@ function App() {
       </div>
 
       <footer className="foot">
-        <p className="state">{diary.isSaving ? 'Saved on this device' : 'Not saving'}</p>
+        <p className="state">{diary.isSaving ? sync.status || 'Saved on this device' : 'Not saving'}</p>
+        {sync.canSync && (
+          <button onClick={() => setIsSyncOpen(true)}>{sync.account ? 'Sync' : 'Turn on sync'}</button>
+        )}
         <BackupButtons diary={diary} />
       </footer>
+
+      {isSyncOpen && <SyncPanel sync={sync} onClose={() => setIsSyncOpen(false)} />}
 
       {deletedItem && (
         <Toast key={deletedItem.id} message="Line deleted" onUndo={undoDelete} onClose={closeToast} />

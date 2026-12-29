@@ -106,7 +106,7 @@ flowchart TD
 - [ ] Phase 1: React diary (1.1 to 1.5 and backup done, rest of 1.6 still to do before Phase 5)
 - [x] Phase 2: Database
 - [x] Phase 3: Python API
-- [ ] Phase 4: Connect everything
+- [ ] Phase 4: Connect everything (code finished, waiting for the test with the real account)
 - [ ] Phase 5: Go live
 - [ ] Phase 6: Finish
 

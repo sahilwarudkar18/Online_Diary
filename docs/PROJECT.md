@@ -108,7 +108,7 @@ flowchart TD
 - [x] Phase 3: Python API
 - [x] Phase 4: Connect everything
 - [x] Phase 5: Go live
-- [ ] Phase 6: Finish
+- [ ] Phase 6: Finish (in progress: security review and README done)
 
 ## Phase log
 A short summary goes here after each phase.

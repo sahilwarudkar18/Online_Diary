@@ -1,4 +1,7 @@
-fastapi>=0.115,<1
-uvicorn>=0.30,<1
-httpx>=0.27,<1
-python-dotenv>=1,<2
+# Exact versions, so Render installs the same packages we tested.
+fastapi==0.170.1
+httpx==0.29.0
+pydantic==2.14.4
+python-dotenv==1.2.5
+starlette==1.11.2
+uvicorn==0.58.0

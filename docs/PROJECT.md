@@ -107,7 +107,7 @@ flowchart TD
 - [x] Phase 2: Database
 - [x] Phase 3: Python API
 - [x] Phase 4: Connect everything
-- [ ] Phase 5: Go live (in progress)
+- [x] Phase 5: Go live
 - [ ] Phase 6: Finish
 
 ## Phase log
@@ -138,3 +138,10 @@ A short summary goes here after each phase.
 - **Done:** sign-in, encryption with a passphrase, and automatic sync through the Python API.
 - **Learned:** password versus passphrase, offline first, and how two changed copies of one entry are merged.
 - **Checked:** sync works with the real account.
+
+### Phase 5: Go live (30 December 2026)
+- **Done:** the Python API runs on Render, the React app runs on Netlify, and the two are connected. The diary opens without internet.
+- **Learned:** build and deploy, base and publish directories, environment variables on a host, public and private sites, and free plan limits.
+- **Problem solved:** Netlify showed "Page not found" because the first deploy had no build settings, so it published the raw code. Creating the project again with the right settings fixed it.
+- **Checked:** the live site opens in a private window and offline, the API accepts only the live site's address, sign-ups are off, and sync works on laptop and phone.
+- **Remember:** a live Netlify deploy costs 15 credits. Put `[skip netlify]` in the commit message when only documents change.

@@ -23,4 +23,4 @@ Diary/
 
 ## Status
 
-The diary is finished and syncs between devices on the laptop. Next is Phase 5, putting it online. See [the plan](docs/PROJECT.md).
+The diary is online and syncs between laptop and phone. Next is Phase 6, the final checks. See [the plan](docs/PROJECT.md).

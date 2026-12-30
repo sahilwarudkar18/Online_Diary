@@ -8,12 +8,14 @@ import SearchPanel from './components/SearchPanel.jsx'
 import SyncPanel from './components/SyncPanel.jsx'
 import Tabs from './components/Tabs.jsx'
 import Toast from './components/Toast.jsx'
+import { useBook } from './hooks/useBook.js'
 import { useDayMoves } from './hooks/useDayMoves.js'
 import { useDiary } from './hooks/useDiary.js'
 import { usePageTurn } from './hooks/usePageTurn.js'
 import { useSync } from './hooks/useSync.js'
 import { useToday } from './hooks/useToday.js'
 import { addDays } from './lib/dates.js'
+import './book.css'
 import './App.css'
 
 const SECTION_ORDER = ['day', 'course', 'skill', 'goal']
@@ -23,7 +25,8 @@ function App() {
   const sync = useSync(diary)
   const today = useToday()
 
-  const [isOpen, setIsOpen] = useState(false)
+  const { book, phase, open, close } = useBook()
+  const isOpen = phase === 'open'
   const [view, setView] = useState('day')
   const [pickedDay, setPickedDay] = useState(null) // null means today
   const [deletedItem, setDeletedItem] = useState(null)
@@ -66,18 +69,22 @@ function App() {
   }
 
   return (
-    <main className={isOpen ? 'app' : 'app closed'}>
-      <div className="bar">
+    <main className={`app is-${phase}`}>
+      <div className="bar" inert={!isOpen}>
         {view === 'day' && <DayBar day={day} today={today} onChange={goToDay} />}
-        <button className="search" onClick={() => setIsSearchOpen(true)}>
-          Search
+        <button className="search" aria-label="Search" onClick={() => setIsSearchOpen(true)}>
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5" />
+            <path d="m13 13 5 5" />
+          </svg>
+          <span>Search</span>
         </button>
-        <button onClick={() => setIsOpen(false)}>
-          Close diary
+        <button aria-label="Close diary" onClick={close}>
+          Close<span> diary</span>
         </button>
       </div>
 
-      <Tabs view={view} onChange={goToSection} />
+      <Tabs view={view} isOpen={isOpen} onChange={goToSection} />
 
       {!diary.isSaving && (
         <p className="warning" role="alert">
@@ -85,22 +92,33 @@ function App() {
         </p>
       )}
 
-      <div className="book">
-        <div className="board" />
+      <div className="book" ref={book}>
+        <div className="slider">
+          <div className="ground half-left" />
+          <div className="ground half-right" />
+          <div className="ribbon" />
+          <div className="board half-left" />
+          <div className="board half-right" />
 
-        <div className="spread" ref={spread} inert={!isOpen}>
-          {view === 'day' ? (
-            <DailyPages diary={diary} day={day} today={today} onDayChange={goToDay} onDelete={deleteItem} />
-          ) : (
-            <ListPages diary={diary} kind={view} today={today} onDelete={deleteItem} />
-          )}
-          <div className="stage" ref={stage} aria-hidden="true" inert />
+          <div className="spread" ref={spread} inert={!isOpen}>
+            {view === 'day' ? (
+              <DailyPages diary={diary} day={day} today={today} onDayChange={goToDay} onDelete={deleteItem} />
+            ) : (
+              <ListPages diary={diary} kind={view} today={today} onDelete={deleteItem} />
+            )}
+            <div className="stage" ref={stage} aria-hidden="true" inert />
+          </div>
+
+          <div className="hinge">
+            <div>
+              <div className="leaves" aria-hidden="true" inert />
+              <Cover owner="Sahil" year={today.slice(0, 4)} isClosed={phase === 'closed'} onOpen={open} />
+            </div>
+          </div>
         </div>
-
-        <Cover owner="Sahil" year={today.slice(0, 4)} isOpen={isOpen} onOpen={() => setIsOpen(true)} />
       </div>
 
-      <footer className="foot">
+      <footer className="foot" inert={!isOpen}>
         <p className="state">{diary.isSaving ? sync.status || 'Saved on this device' : 'Not saving'}</p>
         {sync.canSync && (
           <button onClick={() => setIsSyncOpen(true)}>{sync.account ? 'Sync' : 'Turn on sync'}</button>

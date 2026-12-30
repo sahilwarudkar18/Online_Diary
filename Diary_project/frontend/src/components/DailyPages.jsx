@@ -25,6 +25,11 @@ function DailyPages({ diary, day, today, onDayChange, onDelete }) {
   return (
     <>
       <Page side="left" title={format(day, { weekday: 'long' })} subtitle={subtitle}>
+        {tasks.length > 0 && doneCount === tasks.length && (
+          <span className="stamp" aria-hidden="true">
+            All done
+          </span>
+        )}
         <WeekStrip day={day} tasks={allTasks} onPick={onDayChange} />
         <div className="ruled">
           {isToday && unfinished.length > 0 && (

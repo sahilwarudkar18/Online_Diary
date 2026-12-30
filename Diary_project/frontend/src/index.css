@@ -8,17 +8,30 @@
   --desk-ink: #2a1604;
   --red: #b01f20;
   --red-dark: #8a1516;
-  --paper: #fff;
+  --paper: #fffefa;
   --ink: #1b379b;
   --soft: #565c74;
-  --rule: #c3d8ec;
+  --rule: #cbdcec;
   --margin: #e8797c;
   --mark: #c0241f;
   --highlight: #fde7a8;
   --writing: #fde7a855;
   --hover: #0000001a;
-  --fold: #00000024;
-  --shadow: #a8761055;
+  --pill: #ffffff4d;
+  --fold: #3a240038;
+  --fold-soft: #3a24001c;
+  --edge: #d9cdb2;
+  --shadow: #5a380044;
+  --gold: #f2b632;
+  --glow: #f6c655;
+  --indigo: #24408e;
+  --green: #1f6b4a;
+  --plum: #7a2a5e;
+
+  /* Fine threads, drawn over any cloth colour */
+  --weave:
+    repeating-linear-gradient(0deg, #0000000d 0 1px, #ffffff0a 1px 2px, #0000 2px 3px),
+    repeating-linear-gradient(90deg, #0000000d 0 1px, #ffffff0a 1px 2px, #0000 2px 3px);
 
   --title: 'Rozha One', Georgia, serif;
   --hand: Kalam, 'Segoe Print', cursive;
@@ -41,8 +54,16 @@
     --highlight: #4a3a14;
     --writing: #4a3a1477;
     --hover: #ffffff1a;
-    --fold: #00000070;
-    --shadow: #00000066;
+    --pill: #ffffff14;
+    --fold: #0000008c;
+    --fold-soft: #00000045;
+    --edge: #3b4252;
+    --shadow: #00000080;
+    --gold: #b98a22;
+    --glow: #47321a;
+    --indigo: #263a78;
+    --green: #1c5039;
+    --plum: #5c2348;
   }
 }
 
@@ -63,8 +84,18 @@ body {
   overflow-x: clip;
 }
 
+/* The desk: cloth lit by a lamp from above. It stays still while the diary scrolls. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(90% 80% at 50% 25%, var(--glow), transparent);
+}
+
 h1,
 h2,
+h3,
 p {
   margin: 0;
   font-weight: 400;
@@ -101,5 +132,6 @@ button {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+    animation: none !important;
   }
 }

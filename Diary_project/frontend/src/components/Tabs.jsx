@@ -5,9 +5,9 @@ const TABS = [
   { id: 'goal', label: 'Goals' },
 ]
 
-function Tabs({ view, onChange }) {
+function Tabs({ view, isOpen, onChange }) {
   return (
-    <nav className="tabs" aria-label="Sections">
+    <nav className="tabs" aria-label="Sections" inert={!isOpen}>
       {TABS.map((tab) => (
         <button key={tab.id} aria-current={tab.id === view} onClick={() => onChange(tab.id)}>
           {tab.label}
